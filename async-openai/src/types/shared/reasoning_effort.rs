@@ -11,4 +11,20 @@ pub enum ReasoningEffort {
     High,
     Xhigh,
     Max,
+    Ultra,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::ReasoningEffort;
+
+    #[test]
+    fn ultra_round_trips_as_lowercase_wire_value() {
+        let json = serde_json::to_string(&ReasoningEffort::Ultra).unwrap();
+        assert_eq!(json, r#""ultra""#);
+        assert_eq!(
+            serde_json::from_str::<ReasoningEffort>(&json).unwrap(),
+            ReasoningEffort::Ultra
+        );
+    }
 }
