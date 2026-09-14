@@ -11,4 +11,8 @@ pub enum ReasoningEffort {
     High,
     Xhigh,
     Max,
+
+    /// A level this crate does not name. The API decides which levels a model accepts.
+    #[serde(untagged)]
+    Other(String),
 }
